@@ -1,8 +1,20 @@
-﻿@{
+﻿@using FinalProject.Web.Views.Shared
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
 <div class="w3-panel w3-info">
     <h3>Welcome</h3>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    
+@*    @(await Html.RenderComponentAsync<FinalProject.Web.Components.LuckyNumberGenerator>(RenderMode.ServerPrerendered,  *@
+@*      new {Title = "Lucky Number Generator"}))  *@
+    
+@*   @(await Html.RenderComponentAsync<NavMenu>(RenderMode.ServerPrerendered))  *@
+    
+@*    <component type="typeof(Technology)" *@
+    @*               render-mode="ServerPrerendered" /> *@
+    <component type="typeof(Counter)" render-mode="ServerPrerendered" />
 </div>
+ 

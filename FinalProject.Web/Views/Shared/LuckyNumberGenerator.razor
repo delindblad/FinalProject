@@ -1,0 +1,25 @@
+
+
+<br />
+<hr />
+
+<div class="text-success" h3>@Title</div>
+
+<button @onclick="GenerateNumber" class="btn btn-dark">Generate lucky number</button>
+
+@if (LuckyNumber > 0)
+{
+    <P class="p2">Lucky Number - @LuckyNumber</P>
+}
+
+@code {
+    [Parameter]
+    public string Title { get; set; } = string.Empty;
+    public int LuckyNumber { get; set; } = 0;
+    
+    private void GenerateNumber()
+    {
+        Random rnd = new();
+        LuckyNumber = rnd.Next(1, 100);
+    }
+}
