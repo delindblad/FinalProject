@@ -40,20 +40,20 @@ app.MapGet("/organizers/{id}",  async (int id) =>
     {   
         var connection = new NpgsqlConnection(connectionString);
         string sql = "SELECT * FROM organizers where id = @id";
-        var organizer = await connection.QuerySingleOrDefaultAsync<Organizer>(sql, new { id });
+        var organizer = await connection.QuerySingleOrDefaultAsync<Organizer>(sql, new {id});
 
         return organizer;
     })
     .WithName("GetOrganizer");
 
-app.MapPost("organizers/{name}/{description}", async (string name, string description) =>
+app.MapPost("organizers/", async (Organizer organizer) =>
     {   
         var connection = new NpgsqlConnection(connectionString);
         string sql = "INSERT INTO organizers (name, description) VALUES (@name, @description)";
         int rowsAffected;
         try
         {
-            rowsAffected = await connection.ExecuteAsync(sql, new { name, description });
+            rowsAffected = await connection.ExecuteAsync(sql, new { organizer.Name, organizer.Description });
         }
         catch (Exception e)
         {
@@ -83,6 +83,40 @@ app.MapGet("/commitments",  async () =>
         return commitments;
     })
     .WithName("GetCommitments");
+
+app.MapGet("/commitments/byUser/{id}",  async (long id) =>
+    {   
+        var connection = new NpgsqlConnection(connectionString);
+        string sql = "SELECT * FROM commitments where userid = @id";
+        var commitments = await connection.QueryAsync<Commitment>(sql, new {id});
+
+        return commitments;
+    })
+    .WithName("GetCommitmentsByUser");
+
+app.MapGet("/sessions/commitedbyuser/{id}",  async (long id) =>
+    {   
+        
+        var connection = new NpgsqlConnection(connectionString);
+        //Get the commitments for the id
+        string sql = "SELECT * FROM commitments where userid = @id";
+        var commitments = await connection.QueryAsync<Commitment>(sql, new {id});
+        List<Session> sessions = new List<Session>();
+        //Get all sessions the user has commited to
+        foreach (var commitment in commitments)
+        {
+            var sql2 = "SELECT * FROM sessions where id = @id";
+            var session = await connection.QueryFirstOrDefaultAsync<Session>(sql2, new {id = commitment.SessionId});
+            if (session != null)
+            {
+                sessions.Add(session);
+            }
+        }
+
+        return sessions;
+    })
+    .WithName("GetSessionsCommitedByUser");
+
 
 app.Run();
 

@@ -9,7 +9,16 @@ GET {{Host}}/organizers/1
 Accept: application/json
 
 ###
-POST {{Host}}/organizers/VM Hallen/Bowlinghall
+
+
+POST {{Host}}/organizers/
+Content-Type: application/json
+
+{
+  "name": "Escape Malmö",
+  "Description": "Escaperooms"
+}
+
 
 
 ###
@@ -20,6 +29,16 @@ Accept: application/json
 ###
 
 GET {{Host}}/commitments/
+Accept: application/json
+
+###
+
+GET {{Host}}/commitments/byuser/101
+Accept: application/json
+
+###
+
+GET {{Host}}/sessions/commitedbyuser/101
 Accept: application/json
 
 ###
