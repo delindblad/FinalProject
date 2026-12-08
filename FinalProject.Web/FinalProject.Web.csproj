@@ -35,4 +35,12 @@
       </None>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Areas\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\FinalProject.Lib\FinalProject.Lib.csproj" />
+    </ItemGroup>
+
 </Project>

@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v10.0": {
       "FinalProject.Web/1.0.0": {
         "dependencies": {
+          "FinalProject.Lib": "1.0.0",
           "Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore": "10.0.14",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.14",
           "Microsoft.AspNetCore.Identity.UI": "10.0.14",
@@ -2159,6 +2160,14 @@
             "fileVersion": "9.0.1125.51716"
           }
         }
+      },
+      "FinalProject.Lib/1.0.0": {
+        "runtime": {
+          "FinalProject.Lib.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
@@ -3112,6 +3121,11 @@
       "sha512": "sha512-s8yUYuYYu+PAwvBdhLG1KyrGrk9gkYeuPxfAsXsTqqWyepwSyEw8hAaflW4nO98NG52YpYI1am2+9o+79h2RtQ==",
       "path": "system.security.cryptography.protecteddata/9.0.11",
       "hashPath": "system.security.cryptography.protecteddata.9.0.11.nupkg.sha512"
+    },
+    "FinalProject.Lib/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
     }
   }
 }

@@ -4,5 +4,6 @@
   </Folder>
   <Project Path="FinalProject.API\FinalProject.API.csproj" />
   <Project Path="FinalProject.Lib/FinalProject.Lib.csproj" />
+  <Project Path="FinalProject.MiniAPI/FinalProject.MiniAPI.csproj" />
   <Project Path="FinalProject.Web/FinalProject.Web.csproj" />
 </Solution>

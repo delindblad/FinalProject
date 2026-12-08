@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "VqPHaavzMb0=",
+  "success": true,
+  "projectFilePath": "/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.API/FinalProject.API.csproj",
+  "expectedPackageFiles": [
+    "/Users/dlindblad/.nuget/packages/dapper/2.1.100/dapper.2.1.100.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/microsoft.aspnetcore.openapi/10.0.14/microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/microsoft.openapi/2.12.2/microsoft.openapi.2.12.2.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/npgsql/10.0.4/npgsql.10.0.4.nupkg.sha512"
+  ],
+  "logs": []
+}

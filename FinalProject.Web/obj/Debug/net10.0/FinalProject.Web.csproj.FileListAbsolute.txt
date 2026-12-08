@@ -447,3 +447,5 @@
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/5cvtiu7c5a-{0}-j4rsnfbpeo-j4rsnfbpeo.gz
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/vn4ageph3c-{0}-xmryko9e6j-xmryko9e6j.gz
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/rb5v1soy5o-{0}-7d17r9czpp-7d17r9czpp.gz
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/bin/Debug/net10.0/FinalProject.Lib.dll
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/bin/Debug/net10.0/FinalProject.Lib.pdb

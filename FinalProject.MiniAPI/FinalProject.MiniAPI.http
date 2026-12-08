@@ -1,0 +1,25 @@
+@Host = http://localhost:5052
+
+GET {{Host}}/organizers/
+Accept: application/json
+
+###
+
+GET {{Host}}/organizers/1
+Accept: application/json
+
+###
+POST {{Host}}/organizers/VM Hallen/Bowlinghall
+
+
+###
+
+GET {{Host}}/sessions/
+Accept: application/json
+
+###
+
+GET {{Host}}/commitments/
+Accept: application/json
+
+###

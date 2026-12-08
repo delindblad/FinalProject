@@ -1,0 +1,12 @@
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/bin/Debug/net10.0/FinalProject.Lib.deps.json
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/bin/Debug/net10.0/FinalProject.Lib.dll
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/bin/Debug/net10.0/FinalProject.Lib.pdb
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.GeneratedMSBuildEditorConfig.editorconfig
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.AssemblyInfoInputs.cache
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.AssemblyInfo.cs
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.csproj.CoreCompileInputs.cache
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.sourcelink.json
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.dll
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/refint/FinalProject.Lib.dll
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/FinalProject.Lib.pdb
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Lib/obj/Debug/net10.0/ref/FinalProject.Lib.dll
