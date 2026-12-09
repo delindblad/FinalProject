@@ -443,9 +443,10 @@
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/bin/Debug/net10.0/zh-Hant/Microsoft.CodeAnalysis.Scripting.resources.dll
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/EmbeddedAttribute.cs
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/ValidatableTypeAttribute.cs
-/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/6teqiy9czq-{0}-j4rsnfbpeo-j4rsnfbpeo.gz
-/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/5cvtiu7c5a-{0}-j4rsnfbpeo-j4rsnfbpeo.gz
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/vn4ageph3c-{0}-xmryko9e6j-xmryko9e6j.gz
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/rb5v1soy5o-{0}-7d17r9czpp-7d17r9czpp.gz
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/bin/Debug/net10.0/FinalProject.Lib.dll
 /Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/bin/Debug/net10.0/FinalProject.Lib.pdb
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/scopedcss/Views/Shared/Layout.cshtml.rz.scp.css
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/6teqiy9czq-{0}-4rgq7rf492-4rgq7rf492.gz
+/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/obj/Debug/net10.0/compressed/5cvtiu7c5a-{0}-4rgq7rf492-4rgq7rf492.gz

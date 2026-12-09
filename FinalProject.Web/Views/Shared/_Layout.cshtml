@@ -1,56 +1,101 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - FinalProject.Web</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    <link rel="stylesheet" href="~/FinalProject.Web.styles.css" asp-append-version="true"/>
-    <base href="~/" />
-    <component type="typeof(Microsoft.AspNetCore.Components.Web.HeadOutlet)" 
-               render-mode="ServerPrerendered" />
+  <title>@ViewData["Title"] - FinalProject.Web</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+  <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-blue-grey.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <base href="~/" />
+  <component type="typeof(Microsoft.AspNetCore.Components.Web.HeadOutlet)" 
+             render-mode="ServerPrerendered" />
 </head>
-<body>
-<header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">FinalProject.Web</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Privacy</a>
-                    </li>
-                </ul>
-                <partial name="_LoginPartial"/>
-            </div>
-        </div>
-    </nav>
-</header>
-<div class="container">
-    <main role="main" class="pb-3">
-        @RenderBody()
-    </main>
+
+<style>
+html,body,h1,h2,h3,h4,h5 {font-family:"Open Sans",sans-serif}
+</style>
+
+<body class="w3-theme-l5">
+
+<!-- Navbar -->
+<div class="w3-top">
+  <nav class="w3-flex w3-theme-d2 w3-large">
+    <a class="w3-button w3-padding-large w3-theme-d4" asp-area="" asp-controller="Home" asp-action="Index">
+      <i class="fa fa-home w3-margin-right"></i>Logo
+    </a>
+
+    <a class="w3-button w3-padding-large w3-hover-white w3-hide-small" title="News" asp-area="" asp-controller="Home" asp-action="Index">
+      <i class="fa fa-globe"></i>
+    </a>
+
+    <a class="w3-button w3-padding-large w3-hover-white w3-hide-small" title="Account Settings" asp-area="" asp-controller="Home" asp-action="Index">
+      <i class="fa fa-user"></i>
+    </a>
+
+    <a class="w3-button w3-padding-large w3-hover-white w3-hide-small" title="Messages" asp-area="" asp-controller="Home" asp-action="Index">
+      <i class="fa fa-envelope"></i>
+    </a>
+
+    <div class="w3-dropdown-hover w3-hide-small">
+      <button class="w3-button w3-padding-large" title="Notifications">
+        <i class="fa fa-bell"></i>
+        <span class="w3-badge w3-small w3-green">3</span>
+      </button>
+
+      <div class="w3-dropdown-content w3-card-4 w3-bar-block" style="width:300px">
+        <a href="#" class="w3-bar-item w3-button">One new friend request</a>
+        <a href="#" class="w3-bar-item w3-button">John Doe posted on your wall</a>
+        <a href="#" class="w3-bar-item w3-button">Jane likes your post</a>
+      </div>
+    </div>
+
+    <partial name="_LoginPartial"/> 
+
+
+
+    <button class="w3-button w3-padding-large w3-hide-medium w3-hide-large"
+            style="margin-left:auto"
+            onclick="document.getElementById('mobileMenu').classList.toggle('w3-show')"
+            title="Open Navigation Menu">
+      <i class="fa fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Navbar on small screens -->
+  <div id="mobileMenu" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-medium w3-hide-large w3-large">
+    <a href="#" class="w3-bar-item w3-button w3-padding-large">Link 1</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding-large">Link 2</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding-large">Link 3</a>
+    <a href="#" class="w3-bar-item w3-button w3-padding-large">My Profile</a>
+  </div>
 </div>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2026 - FinalProject.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-    </div>
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+
+  <main role="main">
+    @RenderBody()
+  </main>
+</div>
+
+<br>
+
+<!-- Footer -->
+<footer class="w3-container w3-theme-d3 w3-padding-16">
+  <h5>Footer</h5>
 </footer>
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<footer class="w3-container w3-theme-d5">
+  <p>Powered by
+    <a href="https://www.w3schools.com/w3css/default.asp"
+       target="_blank">w3.css</a>
+  </p>
+</footer>
 <script src="_framework/blazor.server.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
-
 </body>
 </html>
