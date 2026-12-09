@@ -1,25 +1,44 @@
 @Host = http://localhost:5052
 
-GET {{Host}}/organizers/
+GET {{Host}}/organizers/list
 Accept: application/json
 
 ###
 
-GET {{Host}}/organizers/1
+GET {{Host}}/organizers/list/2
 Accept: application/json
 
 ###
 
+GET {{Host}}/userinfo/list/
+Accept: application/json
 
-POST {{Host}}/organizers/
+###
+
+GET {{Host}}/userinfo/list/104
+Accept: application/json
+
+###
+
+POST {{Host}}/organizers/add
 Content-Type: application/json
 
 {
   "name": "Escape Malmö",
-  "Description": "Escaperooms"
+  "description": "Escaperooms"
 }
 
+###
+POST {{Host}}/userinfo/add
+Content-Type: application/json
 
+{
+  "id": 104,
+  "firstname": "Daisy",
+  "lastname": "Duck",
+  "description": "Loves Donald",
+  "email": "daisy.duck@duckburg.com"
+}
 
 ###
 
@@ -33,7 +52,7 @@ Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/byuser/101
+GET {{Host}}/commitments/byuser/
 Accept: application/json
 
 ###

@@ -20,13 +20,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
 
 
-app.MapGet("/organizers",  async () =>
+app.MapGet("/organizers/list",  async () =>
     {   
         var connection = new NpgsqlConnection(connectionString);
         string sql = "SELECT * FROM organizers";
@@ -36,7 +32,7 @@ app.MapGet("/organizers",  async () =>
     })
     .WithName("GetOrganizers");
 
-app.MapGet("/organizers/{id}",  async (int id) =>
+app.MapGet("/organizers/list/{id}",  async (int id) =>
     {   
         var connection = new NpgsqlConnection(connectionString);
         string sql = "SELECT * FROM organizers where id = @id";
@@ -46,7 +42,7 @@ app.MapGet("/organizers/{id}",  async (int id) =>
     })
     .WithName("GetOrganizer");
 
-app.MapPost("organizers/", async (Organizer organizer) =>
+app.MapPost("organizers/add", async (Organizer organizer) =>
     {   
         var connection = new NpgsqlConnection(connectionString);
         string sql = "INSERT INTO organizers (name, description) VALUES (@name, @description)";
@@ -63,6 +59,45 @@ app.MapPost("organizers/", async (Organizer organizer) =>
         return Results.Ok(rowsAffected);
     })
     .WithName("CreateOrganizer");
+
+app.MapPost("userinfo/add/", async (UserInfo info) =>
+    {   
+        var connection = new NpgsqlConnection(connectionString);
+        string sql = "insert into userinfo (id, firstname, lastname, description, email )  values  (@id, @firstname, @lastname, @description, @email)";
+        int rowsAffected;
+        try
+        {
+            rowsAffected = await connection.ExecuteAsync(sql, new { info.Id, info.FirstName, info.LastName, info.Description, info.Email });
+        }
+        catch (Exception e)
+        {
+            return Results.Conflict();
+        }
+
+        return Results.Ok(rowsAffected);
+    })
+    .WithName("AddUserInfo");
+
+app.MapGet("/userinfo/list",  async () =>
+    {   
+        var connection = new NpgsqlConnection(connectionString);
+        string sql = "SELECT * FROM userinfo";
+        var info = await connection.QueryAsync<UserInfo>(sql);
+
+        return info;
+    })
+    .WithName("GetUserInfo");
+
+app.MapGet("/userinfo/list/{id}",  async (long id) =>
+    {   
+        var connection = new NpgsqlConnection(connectionString);
+        string sql = "SELECT * FROM userinfo where id = @id";
+        var info = await connection.QueryFirstOrDefaultAsync<UserInfo>(sql, new { id });
+
+        return info;
+    })
+    .WithName("GetUserInfoById");
+
 
 app.MapGet("/sessions",  async () =>
     {   
@@ -99,19 +134,9 @@ app.MapGet("/sessions/commitedbyuser/{id}",  async (long id) =>
         
         var connection = new NpgsqlConnection(connectionString);
         //Get the commitments for the id
-        string sql = "SELECT * FROM commitments where userid = @id";
-        var commitments = await connection.QueryAsync<Commitment>(sql, new {id});
-        List<Session> sessions = new List<Session>();
-        //Get all sessions the user has commited to
-        foreach (var commitment in commitments)
-        {
-            var sql2 = "SELECT * FROM sessions where id = @id";
-            var session = await connection.QueryFirstOrDefaultAsync<Session>(sql2, new {id = commitment.SessionId});
-            if (session != null)
-            {
-                sessions.Add(session);
-            }
-        }
+        string sql = "select * from sessions where id in (select sessionid from commitments where userid = @id);";
+        var sessions = await connection.QueryAsync<Session>(sql, new {id});
+       
 
         return sessions;
     })

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FinalProject.MiniAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2ada474f1294b0ffb5af8e595640332b4c87a91f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dce2d6d52242c583ebdd4455533d4eda05b56d86")]
 [assembly: System.Reflection.AssemblyProductAttribute("FinalProject.MiniAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FinalProject.MiniAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
