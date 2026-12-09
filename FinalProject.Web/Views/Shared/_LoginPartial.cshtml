@@ -7,16 +7,17 @@
     {
         <div class="w3-dropdown-hover w3-hide-small">
             <button class="w3-button w3-padding-large" title="Account">
-                <img src="https://www.w3schools.com/w3images/avatar2.png" class="w3-circle"
-                     style="height:23px;width:23px" alt="Avatar">
-                <span class="w3-badge w3-small w3-green">3</span>
+                <i class="fa fa-user"></i>
             </button>
 
             <div class="w3-dropdown-content w3-card-4 w3-bar-block" style="width:300px">
                 <a  class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Manage @User.Identity?.Name!</a>
-               <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"> 
-                   <button type="submit" class="nav-link btn btn-link text-dark">Logout</button> 
-               </form> 
+                @*<form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"> 
+                    <button type="submit" class="nav-link btn btn-link text-dark">Logout</button> 
+                </form>*@
+                <a class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                    Logout
+                </a>
             </div>
             </div>
 
@@ -25,9 +26,7 @@
     {
         <div class="w3-dropdown-hover w3-hide-small">
             <button class="w3-button w3-padding-large" title="Account">
-                <img src="https://www.w3schools.com/w3images/avatar2.png" class="w3-circle"
-                     style="height:23px;width:23px" alt="Avatar">
-                <span class="w3-badge w3-small w3-green">3</span>
+                <i class="fa fa-user"></i>
             </button>
 
             <div class="w3-dropdown-content w3-card-4 w3-bar-block" style="width:300px">
