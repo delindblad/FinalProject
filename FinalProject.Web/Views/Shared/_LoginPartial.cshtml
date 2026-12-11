@@ -2,29 +2,38 @@
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 
-<ul class="navbar-nav" style="margin-left:auto">
+
     @if (SignInManager.IsSignedIn(User))
     {
-        <div class="w3-dropdown-hover w3-hide-small">
-            <button class="w3-button w3-padding-large" title="Account">
+        @*<form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button  type="submit" class="w3-bar-item w3-button w3-theme-d4 w3-right"><i class="fa fa-sign-out"></i></button>
+        </form>*@
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"><i class="fa fa-sign-in"></i></a>
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage"><i class="fa fa-envelope"></i></a>
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage"><i class="fa fa-user"></i></a>
+        @*<div class="w3-dropdown-hover w3-hide-small" style="margin-left:auto">
+            <button class="w3-button w3-padding-large" title="Notifications">
                 <i class="fa fa-user"></i>
             </button>
 
             <div class="w3-dropdown-content w3-card-4 w3-bar-block" style="width:300px">
-                <a  class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Manage @User.Identity?.Name!</a>
-                @*<form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"> 
+                <a class="w3-bar-item w3-button">One new friend request</a>
+                <a class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Manage @User.Identity?.Name!</a>
+                $1$<form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"> 
                     <button type="submit" class="nav-link btn btn-link text-dark">Logout</button> 
-                </form>*@
+                </form>#1#
                 <a class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
                     Logout
                 </a>
             </div>
-            </div>
+            </div>*@
 
     }
     else
     {
-        <div class="w3-dropdown-hover w3-hide-small">
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Register" title="Register">Join!<i class=" w3-margin-left fa fa-plus-circle"></i></a>
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Login"><i class="fa fa-sign-in"></i></a>
+        @*<div class="w3-dropdown-hover w3-hide-small">
             <button class="w3-button w3-padding-large" title="Account">
                 <i class="fa fa-user"></i>
             </button>
@@ -33,6 +42,5 @@
                 <a class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Register">Register</a>
                 <a class="w3-bar-item w3-button" asp-area="Identity" asp-page="/Account/Login">Login</a>
             </div>
-        </div>
+        </div>*@
     }
-</ul>

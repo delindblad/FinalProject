@@ -1,11 +1,11 @@
-@Host = http://localhost:5052
-
+#@Host = http://localhost:8080
+@Host = https://localhost:7258
 GET {{Host}}/organizers/list
 Accept: application/json
 
 ###
 
-GET {{Host}}/organizers/list/2
+GET {{Host}}/organizers/list/1
 Accept: application/json
 
 ###
@@ -15,7 +15,7 @@ Accept: application/json
 
 ###
 
-GET {{Host}}/userinfo/list/104
+GET {{Host}}/userinfo/list/
 Accept: application/json
 
 ###
@@ -33,26 +33,37 @@ POST {{Host}}/userinfo/add
 Content-Type: application/json
 
 {
-  "id": 104,
+  "id": "gfg43af0-9374-4748-95a4-cc32349465446",
   "firstname": "Daisy",
   "lastname": "Duck",
   "description": "Loves Donald",
-  "email": "daisy.duck@duckburg.com"
+  "email": "daisy.duck@duckburg.com",
+  "friends": ["Foo"]
 }
 
 ###
 
-GET {{Host}}/sessions/
+GET {{Host}}/sessions/list
 Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/
+GET {{Host}}/commitments/list
 Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/byuser/
+GET {{Host}}/commitments/list/byuid/101
+Accept: application/json
+
+###
+
+GET {{Host}}/commitments/list/byid/1
+Accept: application/json
+
+###
+
+GET {{Host}}/commitments/list/bysid/2
 Accept: application/json
 
 ###

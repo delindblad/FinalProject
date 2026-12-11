@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using FinalProject.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FinalProject.Web.Controllers;
 
+//[Authorize(Roles = "User")]
 public class HomeController : Controller
 {
     public IActionResult Index()
