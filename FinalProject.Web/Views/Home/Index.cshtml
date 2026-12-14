@@ -6,26 +6,49 @@
 @{
     ViewData["Title"] = "Home Page";
 }
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <!-- Main Grid -->
+    <div class="w3-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
 
-<div class="w3-panel w3-info">
-    <h3>Welcome</h3>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    
-    
-    @*    @(await Html.RenderComponentAsync<FinalProject.Web.Components.LuckyNumberGenerator>(RenderMode.ServerPrerendered,  *@
-@*      new {Title = "Lucky Number Generator"}))  *@
-    
-@*   @(await Html.RenderComponentAsync<NavMenu>(RenderMode.ServerPrerendered))  *@
-    
-@*    <component type="typeof(Technology)" *@
-    @*               render-mode="ServerPrerendered" /> *@
-    
-    @if (User.IsInRole("User"))
-    {
-        @*
+        <!-- Left Column -->
+        <aside>
+        </aside>
+
+        <!-- Middle Column -->
+        <main>
+            <div class="">
+                <h3>Welcome</h3>
+                <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+
+                @*    @(await Html.RenderComponentAsync<FinalProject.Web.Components.LuckyNumberGenerator>(RenderMode.ServerPrerendered,  *@
+                @*      new {Title = "Lucky Number Generator"}))  *@
+
+                @*   @(await Html.RenderComponentAsync<NavMenu>(RenderMode.ServerPrerendered))  *@
+
+                @*    <component type="typeof(Technology)" *@
+                @*               render-mode="ServerPrerendered" /> *@
+
+                @if (User.IsInRole("User"))
+                {
+                    @*
         <h2>User id: @UserManager.GetUserId(User)</h2>
     *@
-    }
-    <component type="typeof(Counter)" render-mode="ServerPrerendered" />
+                }
+                <component type="typeof(Counter)" render-mode="ServerPrerendered"/>
+            </div>
+            
+        </main>
+
+        <!-- Right Column -->
+        <aside>
+
+            
+
+        </aside>
+
+    </div>
+
 </div>
- 
+   

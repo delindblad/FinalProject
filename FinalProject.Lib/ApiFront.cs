@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Net.Http.Json;
 
 namespace FinalProject.Lib;
@@ -10,7 +11,7 @@ public class ApiFront
 {
     private HttpClient _client = new HttpClient();
 
-    public ApiFront(string uri)
+    public ApiFront(string? uri)
     {
         // string? uri = "https://localhost:7258/"; //Environment.GetEnvironmentVariable("API_URI");
         //string? _uri = Environment.GetEnvironmentVariable("API_URI");
@@ -23,15 +24,16 @@ public class ApiFront
         }
         else
         {
-            Console.WriteLine("API_URI environment variable is not set.");
+            Console.WriteLine("Uri is null");
             System.Environment.Exit(-1);
         }
     }
     
-    public async Task<Organizer> GetOrganizerAsync(long index)
+    //Organizer operations
+    public async Task<Organizer?> GetOrganizerByIdAsync(long id)
     {
         Organizer? organizer = null;
-        string path = $"organizers/list/{index}";
+        string path = $"v1/organizers/list/byid/{id}";
         HttpResponseMessage response = await _client.GetAsync(path);
         if (response.IsSuccessStatusCode)
         {
@@ -40,10 +42,10 @@ public class ApiFront
         return organizer;
     }
     
-    public async Task<IEnumerable<Organizer>> GetOrganizersAsync()
+    public async Task<IEnumerable<Organizer>?> GetOrganizersAsync()
     {
         IEnumerable<Organizer>? organizers = null;
-        string path = $"organizers/list/";
+        string path = $"v1/organizers/list/";
         HttpResponseMessage response = await _client.GetAsync(path);
         if (response.IsSuccessStatusCode)
         {
@@ -51,5 +53,265 @@ public class ApiFront
         }
         return organizers;
     }
+    
+    public async Task<Uri?> AddOrganizerAsync(Organizer organizer)
+    {
+        HttpResponseMessage response = await _client.PostAsJsonAsync(
+            "v1/organizers/add/", organizer);
+        response.EnsureSuccessStatusCode();
+
+        //return URI of the created resource.
+        return response.Headers.Location;
+    }
+    
+    public async Task<string?> UpdateOrganizerAsync(Organizer? organizer)
+    {
+        Console.WriteLine($"Updating organizer with ID: {organizer?.Id} Name: {organizer?.Name} Description: {organizer?.Description}" );
+        HttpResponseMessage response = await _client.PutAsJsonAsync(
+            $"v1/organizers/update/{organizer.Id}", organizer);
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
+        //Return the updated organizer
+        //return await GetOrganizerByIdAsync(organizer.Id);
+    }
+    
+    public async Task<HttpStatusCode> DeleteOrganizationAsync(long id)
+    {
+        HttpResponseMessage response = await _client.DeleteAsync(
+            $"v1/organizers/delete/{id}");
+        return response.StatusCode;
+    }
+    
+    //Session operations
+    
+    public async Task<Session?> GetSessionAsync(long id)
+    {
+        Session? session = null;
+        string path = $"v1/sessions/list/{id}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            session = await response.Content.ReadFromJsonAsync<Session>();
+        }
+        return session;
+    }
+    
+    public async Task<IEnumerable<Session>?> GetSessionsAsync()
+    {
+        IEnumerable<Session>? sessions = null;
+        string path = $"v1/sessions/list/";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            sessions = await response.Content.ReadFromJsonAsync<IEnumerable<Session>>();
+        }
+        return sessions;
+    }
+    
+    public async Task<Uri?> AddSessionAsync(Session session)
+    {
+        HttpResponseMessage response = await _client.PostAsJsonAsync(
+            "v1/sessions/add/", session);
+        response.EnsureSuccessStatusCode();
+
+        //return URI of the created resource.
+        return response.Headers.Location;
+    }
+    
+    public async Task<string?> UpdateSessionAsync(Session session)
+    {
+
+        HttpResponseMessage response = await _client.PutAsJsonAsync(
+            $"v1/sessions/update/{session.Id}", session);
+        response.EnsureSuccessStatusCode();
+
+
+        return await response.Content.ReadAsStringAsync();
+    }
+    
+    public async Task<HttpStatusCode> DeleteSessionAsync(long id)
+    {
+        HttpResponseMessage response = await _client.DeleteAsync(
+            $"v1/sessions/delete/{id}");
+        return response.StatusCode;
+    }
+    
+    //Get the sessions commited to by a user
+    public async Task<IEnumerable<Session>?> GetSessionsByUserCommited(long userid)
+    {
+        IEnumerable<Session>? sessions = null;
+        string path = $"/v1/sessions/list/byusercommited/{userid}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            sessions = await response.Content.ReadFromJsonAsync<IEnumerable<Session>>();
+        }
+        return sessions;
+    }
+    
+    //Get sessions of organizer
+    
+    public async Task<IEnumerable<Session>?> GetSessionsByOrganizer(long orgid)
+    {
+        IEnumerable<Session>? sessions = null;
+        string path = $"/v1/sessions/list/byorganizer/{orgid}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            sessions = await response.Content.ReadFromJsonAsync<IEnumerable<Session>>();
+        }
+        return sessions;
+    }
+    
+    //Commitment operations
+    
+    public async Task<IEnumerable<Commitment>?> GetCommitmentsAsync()
+    {
+        IEnumerable<Commitment>? commitments = null;
+        string path = $"v1/commitments/list/";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            commitments = await response.Content.ReadFromJsonAsync<IEnumerable<Commitment>>();
+        }
+        return commitments;
+    }
+    public async Task<Commitment?> GetCommitmentAsync(long id)
+    {
+        Commitment? commitment = null;
+        string path = $"v1/commitments/list/{id}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            commitment = await response.Content.ReadFromJsonAsync<Commitment>();
+        }
+        return commitment;
+    }
+    
+  
+    
+    //Get by user id
+    public async Task<Commitment?> GetCommitmentByUidAsync(string uid)
+    {
+        Commitment? commitment = null;
+        string path = $"/v1/commitments/list/byuid/{uid}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            commitment = await response.Content.ReadFromJsonAsync<Commitment>();
+        }
+        return commitment;
+    }
+    
+    //Get by session id
+    
+    public async Task<Commitment?> GetCommitmentBySidAsync(string sid)
+    {
+        Commitment? commitment = null;
+        string path = $"/v1/commitments/list/bysid/{sid}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            commitment = await response.Content.ReadFromJsonAsync<Commitment>();
+        }
+        return commitment;
+    }
+    
+    
+    public async Task<Uri?> AddCommitmentAsync(Commitment commitment)
+    {
+        HttpResponseMessage response = await _client.PostAsJsonAsync(
+            "v1/commitment/add/", commitment);
+        response.EnsureSuccessStatusCode();
+
+        //return URI of the created resource.
+        return response.Headers.Location;
+    }
+    
+    public async Task<string?> UpdateCommitmentAsync(Commitment commitment)
+    {
+
+        HttpResponseMessage response = await _client.PutAsJsonAsync(
+            $"v1/commitments/update/{commitment.Id}", commitment);
+        response.EnsureSuccessStatusCode();
+
+
+        return await response.Content.ReadAsStringAsync();
+    }
+    
+    public async Task<HttpStatusCode> DeleteCommitmentAsync(long id)
+    {
+        HttpResponseMessage response = await _client.DeleteAsync(
+            $"v1/commitments/delete/{id}");
+        return response.StatusCode;
+    }
+    
+    //User info operations
+    
+    public async Task<UserInfo?> GetUserInfoAsync(string id)
+    {
+        UserInfo? info = null;
+        string path = $"v1/userinfo/list/byid/{id}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            info = await response.Content.ReadFromJsonAsync<UserInfo>();
+        }
+        return info;
+    }
+    
+    public async Task<IEnumerable<UserInfo>?> GetUserInfosAsync()
+    {
+        IEnumerable<UserInfo>? infos = null;
+        string path = $"v1/userinfo/list/";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            infos = await response.Content.ReadFromJsonAsync<IEnumerable<UserInfo>>();
+        }
+        return infos;
+    }
+    
+    public async Task<Uri?> AddUserInfoAsync(UserInfo info)
+    {
+        HttpResponseMessage response = await _client.PostAsJsonAsync(
+            "v1/userinfo/add/", info);
+        response.EnsureSuccessStatusCode();
+
+        //return URI of the created resource.
+        return response.Headers.Location;
+    }
+    
+    public async Task<string?> UpdateUserInfoAsync(UserInfo info)
+    {
+
+        HttpResponseMessage response = await _client.PutAsJsonAsync(
+            $"v1/userinfo/update/{info.Id}", info);
+        response.EnsureSuccessStatusCode();
+
+        return await response.Content.ReadAsStringAsync();
+    }
+    
+    public async Task<HttpStatusCode> DeleteUserInfoAsync(string id)
+    {
+        HttpResponseMessage response = await _client.DeleteAsync(
+            $"v1/userinfo/delete/{id}");
+        return response.StatusCode;
+    }
+    
+    //Get users commited to a session
+    public async Task<IEnumerable<UserInfo>?> GetUsersCommitedToAssync(long sessionId)
+    {
+        IEnumerable<UserInfo>? infos = null;
+        string path = $"v1/userinfo/list/bycommitedtosession/{sessionId}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            infos = await response.Content.ReadFromJsonAsync<IEnumerable<UserInfo>>();
+        }
+        return infos;
+    }
+    
+    
 }
 

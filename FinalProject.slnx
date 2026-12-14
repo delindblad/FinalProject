@@ -5,4 +5,5 @@
   <Project Path="FinalProject.Lib/FinalProject.Lib.csproj" />
   <Project Path="FinalProject.MiniAPI/FinalProject.MiniAPI.csproj" />
   <Project Path="FinalProject.Web/FinalProject.Web.csproj" />
+  <Project Path="FinalProjectUnitTests/FinalProjectUnitTests.csproj" />
 </Solution>

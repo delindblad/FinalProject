@@ -119,4 +119,5 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+app.Logger.LogInformation("Application started");
 app.Run();

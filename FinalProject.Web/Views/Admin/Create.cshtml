@@ -1,0 +1,65 @@
+@model FinalProject.Lib.Organizer
+
+
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity;
+@using FinalProject.Lib;
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Add new organizer";
+}
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <!-- Main Grid -->
+    <div class="w3-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+
+        <!-- Left Column -->
+        <aside>
+        </aside>
+
+        <!-- Middle Column -->
+        <main>
+            <h1 class="w3- ">@ViewData["Title"]</h1>
+            
+            <div class="w3-container w3-white w3-padding-16">
+                <form asp-action="Create" method="post">
+                    <div class="w3-grid"
+                         style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+                    <div>
+                        <label for="Name">
+                             Name
+                        </label>
+                        <input type="text" asp-for="Name"></input>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                        <div><label for="Description">
+                                Description
+                            </label>
+                            <input type="text" asp-for="Description"></input>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+                        <div>
+                            <button type="submit" class="w3-button w3-theme">Add</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+        </main>
+
+        <!-- Right Column -->
+        <aside>
+
+            
+
+        </aside>
+
+    </div>
+
+</div>
+
+
+

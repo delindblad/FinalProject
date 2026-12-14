@@ -27,8 +27,8 @@ public class APITest : Controller
     
     public async Task<string> Welcome()
     {
-        var o = await _api.GetOrganizersAsync();
-        return o.Aggregate("", (current, organizer) => current + $"| {organizer.Id} {organizer.Name} {organizer.Description} |");
+        var o = await _api.GetSessionsAsync();
+        return o.Aggregate("", (current, session) => current + $"| {session.Id} {session.Organizer} {session.Starts} |");
         //return $" Data: {o.Id} {o.Name} {o.Description}";
     }
     

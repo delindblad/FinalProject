@@ -1,46 +1,116 @@
 #@Host = http://localhost:8080
 @Host = https://localhost:7258
-GET {{Host}}/organizers/list
-Accept: application/json
 
-###
-
-GET {{Host}}/organizers/list/1
-Accept: application/json
-
-###
-
-GET {{Host}}/userinfo/list/
-Accept: application/json
-
-###
-
-GET {{Host}}/userinfo/list/
-Accept: application/json
-
-###
-
-POST {{Host}}/organizers/add
+POST {{Host}}/v1/organizers/add
 Content-Type: application/json
 
 {
-  "name": "Escape Malmö",
-  "description": "Escaperooms"
+  "name": "Escapee Lund",
+  "description": "Escapedroosmfs"
+}
+
+
+###
+
+PUT {{Host}}/v1/organizers/update/37
+Content-Type: application/json
+
+{
+  "name": "9999999",
+  "description": "999999999"
 }
 
 ###
-POST {{Host}}/userinfo/add
+
+GET {{Host}}/v1/organizers/list/
+Accept: application/json
+
+###
+
+QUERY {{Host}}/v2/organizers/list/
+Accept: application/json
+
+###
+
+
+GET {{Host}}/v1/organizers/list/byid/20
+Accept: application/json
+
+###
+
+
+POST {{Host}}/v1/userinfo/add
 Content-Type: application/json
 
 {
-  "id": "gfg43af0-9374-4748-95a4-cc32349465446",
-  "firstname": "Daisy",
+  "id": "gfg43af0-9374-4748-95a4-cc32329465446",
+  "firstname": "Daffy",
   "lastname": "Duck",
-  "description": "Loves Donald",
-  "email": "daisy.duck@duckburg.com",
-  "friends": ["Foo"]
+  "description": "Quack",
+  "email": "luie.duck@duckburg.com",
+  "friends": ["Donald"]
 }
 
+###
+
+PUT {{Host}}/v1/userinfo/update/gfg43af0-9374-4748-95a4-cc32329465446
+Content-Type: application/json
+
+{
+  "firstname": "Daffy",
+  "lastname": "Duck",
+  "description": "Visits Duckburg",
+  "email": "luie.duck@duckburg.com",
+  "friends": ["Donald"]
+}
+
+###
+
+
+GET {{Host}}/v1/userinfo/list/
+Accept: application/json
+
+###
+
+GET {{Host}}/v1/userinfo/list/byid/e15e3af0-9374-4748-95a4-cc36b94626d6
+Accept: application/json
+
+###
+
+
+GET {{Host}}//v1/userinfo/list/bycommitedtosession/2
+Accept: application/json
+
+###
+
+POST {{Host}}/v1/sessions/add
+Content-Type: application/json
+
+{
+  "type": "Ecape Room",
+  "sessiondate": "2026-12-21",
+  "starts": "21:00",
+  "ends": "22:30",
+  "slots": "8",
+  "description": "Try to escape from the room!",
+  "organizer": "12"
+  
+}
+###
+
+POST {{Host}}/v1/sessions/update/4
+Content-Type: application/json
+
+{
+  "type": "Ecape Room",
+  "sessiondate": "2026-12-20",
+  "starts": "21:00",
+  "ends": "22:30",
+  "slots": "8",
+  "description": "Try to escape from the room!",
+  "organizer": "12"
+
+}
 ###
 
 GET {{Host}}/sessions/list
@@ -48,27 +118,57 @@ Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/list
+GET {{Host}}/v1/sessions/list/byid/1
 Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/list/byuid/101
+GET {{Host}}/v1/sessions/byusercommited/gfg43af0-9374-4748-95a4-cc32349465446
 Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/list/byid/1
+
+GET {{Host}}/v1/commitments/list
 Accept: application/json
 
 ###
 
-GET {{Host}}/commitments/list/bysid/2
+GET {{Host}}/v1/commitments/list/byuid/101
 Accept: application/json
 
 ###
 
-GET {{Host}}/sessions/commitedbyuser/101
+GET {{Host}}/v1/commitments/list/byid/1
 Accept: application/json
 
 ###
+
+GET {{Host}}/v1/commitments/list/bysid/2
+Accept: application/json
+
+###
+
+POST {{Host}}/v1/commitments/add
+Content-Type: application/json
+
+{
+  "userid": "gfg43af0-9374-4748-95a4-cc32349465446",
+  "sessionid": "3"
+  
+}
+###
+
+PUT {{Host}}/v1/commitments/update/1
+Content-Type: application/json
+
+{
+  "userid": "gfg43af0-9374-4748-95a4-cc32349465446",
+  "sessionid": "2"
+
+}
+
+
+
+
+
