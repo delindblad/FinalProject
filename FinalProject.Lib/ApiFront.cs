@@ -29,6 +29,8 @@ public class ApiFront
         }
     }
     
+    
+    
     //Organizer operations
     public async Task<Organizer?> GetOrganizerByIdAsync(long id)
     {
@@ -50,6 +52,18 @@ public class ApiFront
         if (response.IsSuccessStatusCode)
         {
             organizers = await response.Content.ReadFromJsonAsync<IEnumerable<Organizer>>();
+        }
+        return organizers;
+    }
+    
+    public async Task<IEnumerable<long>?> GetOrganizerIdsAsync()
+    {
+        IEnumerable<long>? organizers = null;
+        string path = $"v1/organizers/listids/";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            organizers = await response.Content.ReadFromJsonAsync<IEnumerable<long>>();
         }
         return organizers;
     }
@@ -87,7 +101,7 @@ public class ApiFront
     public async Task<Session?> GetSessionAsync(long id)
     {
         Session? session = null;
-        string path = $"v1/sessions/list/{id}";
+        string path = $"v1/sessions/list/byid/{id}";
         HttpResponseMessage response = await _client.GetAsync(path);
         if (response.IsSuccessStatusCode)
         {
@@ -107,9 +121,43 @@ public class ApiFront
         }
         return sessions;
     }
+    //Returns true if session has available slots
+    public async Task<bool> SessionHasAvailableSlots(long id)
+    {
+        Session? session = await GetSessionAsync(id);
+        string path = $"v1/sessions/list/byid/{id}";
+        return session != null && (session.Slots > 0 ? true : false);
+    }
     
+    //Increment slots in session
+    public async Task<bool> IncrementSessionSlots(long id)
+    {
+        Session? session = await GetSessionAsync(id);
+        if (session == null)
+        {
+            return false;
+        }
+        session.Slots++; 
+        await UpdateSessionAsync(session);
+        return true;
+    }
+    
+    public async Task<bool> DecrementSessionSlots(long id)
+    {
+        Session? session = await GetSessionAsync(id);
+        if (session == null || session.Slots <= 0)
+        {
+            return false;
+        }
+        session.Slots--;
+        await UpdateSessionAsync(session);
+        return true;
+    }
+  
+    //public record Session(long Id, string Type, TimeOnly Starts, TimeOnly Ends, int Slots, string Description, long Organizer, DateOnly SessionDate);
     public async Task<Uri?> AddSessionAsync(Session session)
     {
+        Console.WriteLine($"Adding session: {session.Id} {session.Type} {session.Starts} {session.Ends} {session.Slots} {session.Description} {session.Organizer} {session.SessionDate}");
         HttpResponseMessage response = await _client.PostAsJsonAsync(
             "v1/sessions/add/", session);
         response.EnsureSuccessStatusCode();
@@ -132,7 +180,7 @@ public class ApiFront
     public async Task<HttpStatusCode> DeleteSessionAsync(long id)
     {
         HttpResponseMessage response = await _client.DeleteAsync(
-            $"v1/sessions/delete/{id}");
+            $"v1/session/delete/{id}");
         return response.StatusCode;
     }
     

@@ -3,19 +3,43 @@
 @{
     ViewData["Title"] = "Log out";
 }
+!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <!-- Main Grid -->
+    <div class="w3-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
 
-<header>
-    <h1>@ViewData["Title"]</h1>
-    @{
-        if (User.Identity?.IsAuthenticated ?? false)
-        {
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
-                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
-            </form>
-        }
-        else
-        {
-            <p>You have successfully logged out of the application.</p>
-        }
-    }
-</header>
+        <!-- Left Column -->
+        <aside>
+        </aside>
+
+        <!-- Middle Column -->
+        <main>
+            <header>
+                <h1>@ViewData["Title"]</h1>
+                @{
+                    if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+                            <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p>You have successfully logged out of the application.</p>
+                    }
+                }
+            </header>
+            
+        </main>
+
+        <!-- Right Column -->
+        <aside>
+
+            
+
+        </aside>
+
+    </div>
+
+</div>
+

@@ -1,0 +1,35 @@
+@model IEnumerable<FinalProject.Lib.Organizer>
+
+
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Organizers";
+}
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <table class="w3-table w3-bordered">
+        <tr class="w3-theme">
+            <th>Id</th>
+            <th>Name</th>
+            <th>Description</th>
+        </tr>
+        
+        @foreach (var organizer in Model)
+        {
+            <tr>
+                <td>@organizer.Id</td>
+                <td>@organizer.Name</td>
+                <td>@organizer.Description<td>
+                <td><a asp-action="EditOrganizer" asp-route-id="@organizer.Id">Edit</a></td>
+                <td><a asp-action="DeleteOrganizer" asp-route-id="@organizer.Id">Delete</a></td>
+            </tr>
+        }
+
+    </table>
+
+</div>
+

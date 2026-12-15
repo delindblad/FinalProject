@@ -36,6 +36,16 @@ app.MapGet("/v1/organizers/list",  async () =>
     })
     .WithName("GetOrganizers");
 
+app.MapGet("/v1/organizers/listids",  async () =>
+    {   
+        var connection = new NpgsqlConnection(connectionString);
+        string sql = "SELECT id FROM organizers";
+        var organizers = await connection.QueryAsync<long>(sql);
+
+        return organizers;
+    })
+    .WithName("GetOrganizerIds");
+
 /*app.MapMethods("/v2/organizers/list", [HttpMethods.Query],  async () =>
     {   
         var connection = new NpgsqlConnection(connectionString);
@@ -153,7 +163,7 @@ app.MapPut("/v1/userinfo/update/{id}", async (string id, UserInfo info) =>
     })
     .WithName("UpdateUserInfo");
 
-app.MapDelete("/v1/userinfo/delete/{id}", async (long id) =>
+app.MapDelete("/v1/userinfo/delete/{id}", async (string id) =>
     {
         var connection = new NpgsqlConnection(connectionString);
         string sql = "DELETE from userinfo where id = @id";
@@ -211,7 +221,7 @@ app.MapGet("/v1/userinfo/list/bycommitedtosession/{id}",  async (long id) =>
 app.MapGet("/v1/sessions/list",  async () =>
     {   
         var connection = new NpgsqlConnection(connectionString);
-        string sql = "SELECT * FROM sessions";
+        string sql = "SELECT * FROM sessions ORDER BY sessiondate, starts";
         var sessions = await connection.QueryAsync<Session>(sql);
 
         return sessions;

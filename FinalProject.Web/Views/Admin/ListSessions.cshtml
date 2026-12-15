@@ -1,0 +1,47 @@
+@model IEnumerable<FinalProject.Lib.Session>
+
+
+@using System.Globalization
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Sessions";
+}
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <table class="w3-table w3-bordered">
+        <tr class="w3-theme">
+            <th>Id</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Starts</th>
+            <th>Ends</th>
+            <th>Slots</th>
+            <th>Descriptions</th>
+            <th>Organizer</th>
+
+        </tr>
+        @foreach (var session in Model)
+        {
+            <tr>
+                <td>@session.Id</td>
+                <td>@session.Type</td>
+                <td>@session.SessionDate</td>
+                <td>@session.Starts</td>
+                <td>@session.Ends</td>
+                <td>@session.Slots</td>
+                <td>@session.Description</td>
+                <td>@session.Organizer</td>
+                
+                @*<td><a asp-action="EditSession" asp-route-id="@session.Id">Edit</a></td>*@
+                <td><a asp-action="DeleteSession" asp-route-id="@session.Id">Delete</a></td>
+            </tr>
+        }
+
+    </table>
+
+</div>
+

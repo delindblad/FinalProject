@@ -1,0 +1,40 @@
+@model IEnumerable<FinalProject.Lib.UserInfo>
+
+
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "User Info";
+}
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <table class="w3-table w3-bordered">
+        <tr class="w3-theme">
+            <th>Id</th>
+            <th>Firstname</th>
+            <th>LastName</th>
+            <th>Description</th>
+            <th>E-mail</th>
+        </tr>
+        
+        @foreach (var userInfo in Model)
+        {
+            <tr>
+                <td>@userInfo.Id</td>
+                <td>@userInfo.FirstName</td>
+                <td>@userInfo.LastName</td>
+                <td>@userInfo.Description</td>
+                <td>@userInfo.Email</td>
+                
+                
+                <td><a asp-action="DeleteUserInfo" asp-route-id="@userInfo.Id">Delete</a></td>
+            </tr>
+        }
+
+    </table>
+
+</div>
+

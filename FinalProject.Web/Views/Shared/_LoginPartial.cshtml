@@ -8,10 +8,19 @@
         @*<form  class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
             <button  type="submit" class="w3-bar-item w3-button w3-theme-d4 w3-right"><i class="fa fa-sign-out"></i></button>
         </form>*@
+        <a class="w3-bar-item w3-button w3-theme-d4" asp-area="" asp-action="Sessions" title="Sessions"><i class="fa fa-gamepad"></i></a>
         <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"><i class="fa fa-sign-in"></i></a>
-        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage"><i class="fa fa-envelope"></i></a>
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="" asp-action="Index" title="Messages"><i class="fa fa-envelope"></i></a>
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="" asp-action="Commitments" title="My Sessions"><i class="fa fa-group"></i></a>
+        
+        
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="" asp-controller="Admin" asp-action="Index" title="Admin"><i class="fa fa-gears"></i></a>
+        }
         <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage"><i class="fa fa-user"></i></a>
-        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Manage/Index" title="Admin"><i class="fa fa-gears"></i></a>
+        
+        
         @*<div class="w3-dropdown-hover w3-hide-small" style="margin-left:auto">
             <button class="w3-button w3-padding-large" title="Notifications">
                 <i class="fa fa-user"></i>
@@ -32,6 +41,7 @@
     }
     else
     {
+        <a class="w3-bar-item w3-button w3-theme-d4" asp-area="" asp-action="Sessions" title="Sessions"><i class="fa fa-gamepad"></i></a>
         <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Register" title="Register">Join!<i class=" w3-margin-left fa fa-plus-circle"></i></a>
         <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Login"><i class="fa fa-sign-in"></i></a>
         @*<div class="w3-dropdown-hover w3-hide-small">

@@ -207,20 +207,48 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXMvSWRlbnRpdHkvUGFnZXMvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/Create.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vQ3JlYXRlLmNzaHRtbA==
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/CreateOrganizer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vQ3JlYXRlT3JnYW5pemVyLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/Delete.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRGVsZXRlLmNzaHRtbA==
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/CreateSession.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vQ3JlYXRlU2Vzc2lvbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/Edit.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRWRpdC5jc2h0bWw=
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/DeleteOrganizer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRGVsZXRlT3JnYW5pemVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/DeleteSession.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRGVsZXRlU2Vzc2lvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/DeleteUserInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRGVsZXRlVXNlckluZm8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/EditOrganizer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRWRpdE9yZ2FuaXplci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/EditSession.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRWRpdFNlc3Npb24uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/ListOrganizers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vTGlzdE9yZ2FuaXplcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/ListSessions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vTGlzdFNlc3Npb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Admin/ListUserInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vTGlzdFVzZXJJbmZvLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Home/Index.cshtml]
@@ -229,6 +257,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Home/Sessions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9TZXNzaW9ucy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/Views/Home/Test.cshtml]

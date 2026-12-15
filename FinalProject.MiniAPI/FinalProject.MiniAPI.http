@@ -83,6 +83,14 @@ Accept: application/json
 
 ###
 
+DELETE {{Host}}//v1/session/delete/9
+
+###
+
+DELETE {{Host}}//v1/userinfo/delete/gfg43af0-9374-4748-95a4-cc325349465446
+
+###
+
 POST {{Host}}/v1/sessions/add
 Content-Type: application/json
 

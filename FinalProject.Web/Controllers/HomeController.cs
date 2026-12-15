@@ -1,3 +1,4 @@
+using FinalProject.Lib;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using FinalProject.Web.Models;
@@ -8,6 +9,7 @@ namespace FinalProject.Web.Controllers;
 //[Authorize(Roles = "User")]
 public class HomeController : Controller
 {
+    readonly ApiFront _api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
     public IActionResult Index()
     {
         return View();
@@ -17,10 +19,11 @@ public class HomeController : Controller
     {
         return View();
     }
-
-    public IActionResult Privacy()
+    
+    public async Task<IActionResult> Sessions()
     {
-        return View();
+        var organizers = await _api.GetSessionsAsync();
+        return View(organizers);
     }
     
     public IActionResult Blazor()

@@ -1,0 +1,121 @@
+@model FinalProject.Lib.Session
+
+
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity;
+@using FinalProject.Lib;
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@*@inject ApiFront Api;*@
+
+@{
+    ViewData["Title"] = "Add new session";
+    //Api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
+    //var organizerids = await Api.GetOrganizerIdsAsync();
+    
+}
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <!-- Main Grid -->
+    <div class="w3-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+
+        <!-- Left Column -->
+        <aside>
+        </aside>
+
+        <!-- Middle Column -->
+        <main>
+            <h1 class="w3- ">@ViewData["Title"]</h1>
+            
+            <div class="w3-container w3-white w3-padding-16">
+                <form asp-action="CreateSession" method="post">
+                    <div class="w3-grid"
+                         style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+                    <div>
+                        <label for="Type">
+                             Type
+                        </label>
+                        <input type="text" class="w3-input" asp-for="Type"></input>
+                        <span asp-validation-for="Type" class="text-danger"></span>
+                    </div>
+                    <div><label for="SessionDate">
+                            Date
+                        </label>
+                        <input type="date" class="w3-input" asp-for="SessionDate"></input>
+                        <span asp-validation-for="SessionDate" class="text-danger"></span>
+                    </div>
+                    <div><label for="Starts">
+                            Starts
+                        </label>
+                        <input type="time" class="w3-input" asp-for="Starts"></input>
+                        <span asp-validation-for="Starts" class="text-danger"></span>
+                    </div>
+                    <div><label for="Ends">
+                            Ends
+                        </label>
+                        <input type="time" class="w3-input" asp-for="Ends"></input>
+                        <span asp-validation-for="Ends" class="text-danger"></span>
+                    </div>
+                    <div><label for="Description">
+                            Description
+                        </label>
+                        <input type="text" class="w3-input" asp-for="Description"></input>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div><label for="Slots">
+                            Slots
+                        </label>
+                        @*<select class="w3-select" name="option" asp-for="Slots"> 
+                            <option value="" disabled selected>Choose your option</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option> 
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option> 
+                            <option value="9">9</option> 
+                           <option value="10">10</option> 
+
+                        </select> *@
+                       
+                        <input type="text" class="w3-input" asp-for="Slots"></input>
+                        <span asp-validation-for="Slots" class="text-danger"></span>
+                    </div>
+                    <div><label for="Organizer">
+                            Organizer
+                        </label>
+                        @*<select class="w3-select" name="option" asp-for="Slots">
+                            <option value="" disabled selected>Choose your option</option>
+                            @foreach (var i in organizerids)
+                            {
+                                <option value="@i">@i</option>
+                            }
+                            </select>*@
+                        <input type="text" class="w3-input" asp-for="Organizer"></input>
+                        <span asp-validation-for="Organizer" class="text-danger"></span>
+                    </div>
+                    
+                    <div>
+                        <button type="submit" class="w3-button w3-theme">Add</button></div>
+                    </div>
+                </form>
+            </div>
+
+
+        </main>
+
+        <!-- Right Column -->
+        <aside>
+
+            
+
+        </aside>
+
+    </div>
+
+</div>
+
+
+

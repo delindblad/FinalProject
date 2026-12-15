@@ -9,27 +9,39 @@
 @{
     ViewData["Title"] = "Administration";
 }
+
 <!-- Page Container -->
 <div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
-    <table class="w3-table w3-bordered">
-        <tr class="w3-theme">
-            <th>Id</th>
-            <th>Name</th>
-            <th>Description</th>
-        </tr>
-        
-        @foreach (var organizer in Model)
-        {
-            <tr>
-                <td>@organizer.Id</td>
-                <td>@organizer.Name</td>
-                <td>@organizer.Description<td>
-                <td><a asp-action="Edit" asp-route-id="@organizer.Id">Edit</a></td>
-                <td><a asp-action="Delete" asp-route-id="@organizer.Id">Delete</a></td>
-            </tr>
-        }
+    <!-- Main Grid -->
+    <div class="w3-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
 
-    </table>
+        <!-- Left Column -->
+        <aside>
+        </aside>
+
+        <!-- Middle Column -->
+        <main>
+            <div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+                <h1>@ViewData["Title"]</h1>
+                <p><a href="./Admin/ListOrganizers">List Organizers</a>
+                    <a href="./Admin/CreateOrganizer">Create Organizer</a></p>
+                <p><a href="./Admin/ListSessions">List Sessions</a>
+                    <a href="./Admin/CreateSession">Create Session</a></p>
+                <p><a href="./Admin/ListUserInfo">List User Info</a>
+                    </p>
+
+            </div>
+            
+        </main>
+
+        <!-- Right Column -->
+        <aside>
+
+            
+
+        </aside>
+
+    </div>
 
 </div>
 

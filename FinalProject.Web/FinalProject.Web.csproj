@@ -39,7 +39,6 @@
 
     <ItemGroup>
       <Folder Include="Areas\" />
-      <Folder Include="Views\APITest\" />
     </ItemGroup>
 
     <ItemGroup>

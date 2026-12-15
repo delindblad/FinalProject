@@ -6,4 +6,5 @@
   <Project Path="FinalProject.MiniAPI/FinalProject.MiniAPI.csproj" />
   <Project Path="FinalProject.Web/FinalProject.Web.csproj" />
   <Project Path="FinalProjectUnitTests/FinalProjectUnitTests.csproj" />
+  <Project Path="TestAPP/TestAPP.csproj" />
 </Solution>
