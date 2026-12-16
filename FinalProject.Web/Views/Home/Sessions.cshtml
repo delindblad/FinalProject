@@ -1,41 +1,52 @@
-@model IEnumerable<FinalProject.Lib.Session>
-
-
-@using FinalProject.Web.Views.Shared
-@using Microsoft.AspNetCore.Identity;
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
+@model IEnumerable<FinalProject.Lib.Session>
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity
+@using FinalProject.Lib
+
+
 
 @{
     ViewData["Title"] = "Sessions";
+    ApiFront api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
+    
 }
 <!-- Page Container -->
 <div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
     <table class="w3-table w3-bordered">
         <tr class="w3-theme">
+            <th>Organizer</th>
             <th>Type</th>
             <th>Date</th>
             <th>Starts</th>
             <th>Ends</th>
             <th>Slots</th>
-            <th>Descriptions</th>
-            <th>Organizer</th>
-
-        </tr>
+            <th>Description</th>
+</tr>
         @foreach (var session in Model)
         {
-            <tr>
-                <td>@session.Type</td>
-                <td>@session.SessionDate</td>
-                <td>@session.Starts</td>
-                <td>@session.Ends</td>
-                <td>@session.Slots</td>
-                <td>@session.Description</td>
-                <td>@session.Organizer</td>
-                
-                @*<td><a asp-action="EditSession" asp-route-id="@session.Id">Edit</a></td>*@
-                <td><a asp-action="Join" asp-route-id="@session.Id">Commit</a></td>
-            </tr>
+
+            
+                <tr>
+                    <td>@await api.OrganizerIdToName(session.Organizer)</td>
+                    <td>@session.Type</td>
+                    <td>@session.SessionDate</td>
+                    <td>@session.Starts</td>
+                    <td>@session.Ends</td>
+                    <td>@session.Slots</td>
+                    <td>@session.Description</td>
+                    @if (session.Slots > 0)
+                    {
+                        <td><a asp-action="JoinSession" asp-route-id="@session.Id">Join</a></td>
+                    }
+                    else
+                    {
+                        <td>Session full</td>
+                    }
+                    <td><a asp-action="ViewSession" asp-route-id="@session.Id">View</a></td>
+                </tr>
+            
         }
 
     </table>

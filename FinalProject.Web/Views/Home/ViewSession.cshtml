@@ -1,0 +1,65 @@
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@model FinalProject.Web.ViewModels.UserSessionInfo;
+@using FinalProject.Web.Views.Shared
+@using Microsoft.AspNetCore.Identity
+@using FinalProject.Lib
+
+
+
+@{
+    ViewData["Title"] = "Session";
+    ApiFront api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
+    var infos = Model.Infos;
+    var session = Model.Session;
+    
+}<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <!-- Main Grid -->
+    <div class="w3-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+
+        <!-- Left Column -->
+        <aside>
+        </aside>
+
+        <!-- Middle Column -->
+        <main>
+            @if (session != null)
+            {
+                <ul class="w3-ul w3-card w3-centered">
+                <li>Organizer: @await api.OrganizerIdToName(session.Organizer)</li>
+                <li>Type: @session.Type</li>
+                <li>Date: @session.SessionDate</li>
+                <li>Starts: @session.Starts</li>
+                <li>Ends: @session.Ends</li>
+                <li>@session.Description</li>
+                <li>Slots: @session.Slots</li>
+                </ul>
+        
+            }
+            <p>Users in this session</p>
+    
+            @if (infos != null)
+            {
+                <ul class="w3-ul w3-card w3-centered">
+                    @foreach (var info in infos)
+                    {
+                        <li>@(info?.Email.Split("@")[0] ?? "")</li>
+                    }
+
+                </ul>
+            
+            }
+            <p><a class="w3-button w3-theme" asp-action="JoinSession" asp-route-id="@if (session != null) { @session.Id }">Join this session!</a></p>
+            
+        </main>
+
+        <!-- Right Column -->
+        <aside>
+
+            
+
+        </aside>
+
+    </div>
+
+</div>

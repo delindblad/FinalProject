@@ -1,0 +1,42 @@
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@model IEnumerable<FinalProject.Lib.Session>
+@using Microsoft.AspNetCore.Identity
+@using FinalProject.Lib
+
+
+
+@{
+    ViewData["Title"] = "My Sessions";
+    ApiFront api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
+    
+}
+<!-- Page Container -->
+<div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
+    <table class="w3-table w3-bordered">
+        <tr class="w3-theme">
+            <th>Organizer</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Starts</th>
+            <th>Ends</th>
+            <th>Slots</th>
+            <th>Description</th>
+        </tr>
+        @foreach (var session in Model)
+        {
+            <tr>
+                <td>@await api.OrganizerIdToName(session.Organizer)</td>
+                <td>@session.Type</td>
+                <td>@session.SessionDate</td>
+                <td>@session.Starts</td>
+                <td>@session.Ends</td>
+                <td>@session.Slots</td>
+                <td>@session.Description</td>
+                <td><a asp-action="WithdrawFromSession" asp-route-id="@session.Id">Withdraw</a></td>
+            </tr>
+        }
+
+    </table>
+
+</div>

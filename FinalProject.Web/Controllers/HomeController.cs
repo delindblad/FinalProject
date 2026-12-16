@@ -1,7 +1,9 @@
 using FinalProject.Lib;
 using System.Diagnostics;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using FinalProject.Web.Models;
+using FinalProject.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 
 namespace FinalProject.Web.Controllers;
@@ -24,6 +26,50 @@ public class HomeController : Controller
     {
         var organizers = await _api.GetSessionsAsync();
         return View(organizers);
+    }
+    public async Task<IActionResult> MySessions(string id)
+    {
+        var sessions = await _api.GetSessionsByUserCommited(id);
+        return View(sessions);
+    }
+    
+    public async Task<IActionResult> JoinSession(long id)
+    {
+        var session = await _api.GetSessionAsync(id);
+        return View();
+    }
+    
+    [HttpPost, ActionName("JoinSession")]
+    public async Task<IActionResult> JoinSessionConfirmed(long id)
+    {
+        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        Commitment commitment = new Commitment(0,id, userId!);
+        var result = await _api.AddCommitmentAsync(commitment);
+        return Redirect($"/Home/MySessions/{User.FindFirstValue(ClaimTypes.NameIdentifier)}");
+    }
+    
+    public async Task<IActionResult> WithdrawFromSession(long id)
+    {
+        var session = await _api.GetSessionAsync(id);
+        return View();
+    }
+    
+    [HttpPost, ActionName("WithdrawFromSession")]
+    public async Task<IActionResult> WithdrawFromSessionConfirmed(long id)
+    {
+        Commitment? commitment = await _api.GetCommitmentBySidAndUidAsync(id, User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "");
+        var result = await _api.DeleteCommitmentAsync(commitment!.Id);
+        return Redirect($"/Home/MySessions/{User.FindFirstValue(ClaimTypes.NameIdentifier)}");
+        //return RedirectToAction("MySessions" + User.FindFirstValue(ClaimTypes.NameIdentifier));
+        ;
+    }
+    
+    public async Task<IActionResult> ViewSession(long id)
+    {   
+        Session? session = await _api.GetSessionAsync(id);
+        IEnumerable<UserInfo>? infos = await _api.GetUsersCommitedToAsync(id);
+        UserSessionInfo userSessionInfo = new UserSessionInfo(infos, session);
+        return View(userSessionInfo);
     }
     
     public IActionResult Blazor()

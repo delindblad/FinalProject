@@ -6,7 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
+using FinalProject.Lib;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
@@ -115,6 +117,21 @@ namespace FinalProject.Web.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
+                    string userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                    string userName = User.FindFirstValue(ClaimTypes.Name);
+                    _logger.LogInformation($"User logged in: {userId} {userName}");
+                    
+                    ApiFront api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
+                    UserInfo userInfo = await api.GetUserInfoAsync(userId!);
+
+                    if (userInfo == null)
+                    {
+                        _logger.LogInformation($"UserInfo is null");
+                        userInfo = new UserInfo(userId,"","",userName!);
+                        await api.AddUserInfoAsync(userInfo);
+                    }
+
+                    
                     return LocalRedirect(returnUrl);
                 }
                 if (result.RequiresTwoFactor)

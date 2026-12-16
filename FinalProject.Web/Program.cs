@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FinalProject.Web.Data;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -41,16 +42,16 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
        options.User.RequireUniqueEmail = false;
    });
 
-   builder.Services.ConfigureApplicationCookie(options =>
-   {
-       // Cookie settings
-       options.Cookie.HttpOnly = true;
-       options.ExpireTimeSpan = TimeSpan.FromMinutes(5);
-
-       options.LoginPath = "/Identity/Account/Login";
-       options.AccessDeniedPath = "/Identity/Account/AccessDenied";
-       options.SlidingExpiration = true;
-   });
+   // builder.Services.ConfigureApplicationCookie(options =>
+   // {
+   //     // Cookie settings
+   //     options.Cookie.HttpOnly = true;
+   //     options.ExpireTimeSpan = TimeSpan.FromMinutes(5);
+   //
+   //     options.LoginPath = "/Identity/Account/Login";
+   //     options.AccessDeniedPath = "/Identity/Account/AccessDenied";
+   //     options.SlidingExpiration = true;
+   // });
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddServerSideBlazor();

@@ -95,6 +95,12 @@ public class ApiFront
             $"v1/organizers/delete/{id}");
         return response.StatusCode;
     }
+
+    public async Task<string> OrganizerIdToName(long id)
+    {
+        Organizer? organizer = await GetOrganizerByIdAsync(id);
+        return organizer?.Name ?? "";
+    }
     
     //Session operations
     
@@ -130,7 +136,7 @@ public class ApiFront
     }
     
     //Increment slots in session
-    public async Task<bool> IncrementSessionSlots(long id)
+    public async Task<bool> IncrementSessionSlot(long id)
     {
         Session? session = await GetSessionAsync(id);
         if (session == null)
@@ -142,7 +148,7 @@ public class ApiFront
         return true;
     }
     
-    public async Task<bool> DecrementSessionSlots(long id)
+    public async Task<bool> DecrementSessionSlot(long id)
     {
         Session? session = await GetSessionAsync(id);
         if (session == null || session.Slots <= 0)
@@ -157,7 +163,7 @@ public class ApiFront
     //public record Session(long Id, string Type, TimeOnly Starts, TimeOnly Ends, int Slots, string Description, long Organizer, DateOnly SessionDate);
     public async Task<Uri?> AddSessionAsync(Session session)
     {
-        Console.WriteLine($"Adding session: {session.Id} {session.Type} {session.Starts} {session.Ends} {session.Slots} {session.Description} {session.Organizer} {session.SessionDate}");
+        //Console.WriteLine($"Adding session: {session.Id} {session.Type} {session.Starts} {session.Ends} {session.Slots} {session.Description} {session.Organizer} {session.SessionDate}");
         HttpResponseMessage response = await _client.PostAsJsonAsync(
             "v1/sessions/add/", session);
         response.EnsureSuccessStatusCode();
@@ -185,7 +191,7 @@ public class ApiFront
     }
     
     //Get the sessions commited to by a user
-    public async Task<IEnumerable<Session>?> GetSessionsByUserCommited(long userid)
+    public async Task<IEnumerable<Session>?> GetSessionsByUserCommited(string userid)
     {
         IEnumerable<Session>? sessions = null;
         string path = $"/v1/sessions/list/byusercommited/{userid}";
@@ -227,7 +233,7 @@ public class ApiFront
     public async Task<Commitment?> GetCommitmentAsync(long id)
     {
         Commitment? commitment = null;
-        string path = $"v1/commitments/list/{id}";
+        string path = $"v1/commitments/list/byid/{id}";
         HttpResponseMessage response = await _client.GetAsync(path);
         if (response.IsSuccessStatusCode)
         {
@@ -265,12 +271,25 @@ public class ApiFront
         return commitment;
     }
     
+    public async Task<Commitment?> GetCommitmentBySidAndUidAsync(long sid, string uid)
+    {
+        Commitment? commitment = null;
+        string path = $"/v1/commitments/list/bysidanduid/{sid}/{uid}";
+        HttpResponseMessage response = await _client.GetAsync(path);
+        if (response.IsSuccessStatusCode)
+        {
+            commitment = await response.Content.ReadFromJsonAsync<Commitment>();
+        }
+        return commitment;
+    }
+    
     
     public async Task<Uri?> AddCommitmentAsync(Commitment commitment)
     {
         HttpResponseMessage response = await _client.PostAsJsonAsync(
-            "v1/commitment/add/", commitment);
+            "v1/commitments/add/", commitment);
         response.EnsureSuccessStatusCode();
+        await DecrementSessionSlot(commitment.SessionId);
 
         //return URI of the created resource.
         return response.Headers.Location;
@@ -289,10 +308,20 @@ public class ApiFront
     
     public async Task<HttpStatusCode> DeleteCommitmentAsync(long id)
     {
+        Console.WriteLine($"Deleting commitment with id {id}");
+        Commitment? commitment = await GetCommitmentAsync(id);
+        Console.WriteLine($"Getting session with id {commitment!.SessionId}");
+        Session? session = await GetSessionAsync(commitment!.SessionId);
+        Console.WriteLine($"Got session with id {session!.Id}");
         HttpResponseMessage response = await _client.DeleteAsync(
             $"v1/commitments/delete/{id}");
+        await IncrementSessionSlot(session!.Id);
+        
+        
         return response.StatusCode;
     }
+    
+    
     
     //User info operations
     
@@ -324,6 +353,7 @@ public class ApiFront
     {
         HttpResponseMessage response = await _client.PostAsJsonAsync(
             "v1/userinfo/add/", info);
+        
         response.EnsureSuccessStatusCode();
 
         //return URI of the created resource.
@@ -348,7 +378,7 @@ public class ApiFront
     }
     
     //Get users commited to a session
-    public async Task<IEnumerable<UserInfo>?> GetUsersCommitedToAssync(long sessionId)
+    public async Task<IEnumerable<UserInfo>?> GetUsersCommitedToAsync(long sessionId)
     {
         IEnumerable<UserInfo>? infos = null;
         string path = $"v1/userinfo/list/bycommitedtosession/{sessionId}";

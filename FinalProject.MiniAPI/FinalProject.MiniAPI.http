@@ -21,6 +21,10 @@ Content-Type: application/json
 }
 
 ###
+GET {{Host}}/v1/commitments/list/bysidanduid/13/e15e3af0-9374-4748-95a4-cc36b94626d6
+Accept: application/json
+
+###
 
 GET {{Host}}/v1/organizers/list/
 Accept: application/json
@@ -43,25 +47,21 @@ POST {{Host}}/v1/userinfo/add
 Content-Type: application/json
 
 {
-  "id": "gfg43af0-9374-4748-95a4-cc32329465446",
+  "id": "gfg43af0-93474",
   "firstname": "Daffy",
   "lastname": "Duck",
-  "description": "Quack",
-  "email": "luie.duck@duckburg.com",
-  "friends": ["Donald"]
+  "email": "luie.duck@duckburg.com"
 }
 
 ###
 
-PUT {{Host}}/v1/userinfo/update/gfg43af0-9374-4748-95a4-cc32329465446
+PUT {{Host}}/v1/userinfo/
 Content-Type: application/json
 
 {
   "firstname": "Daffy",
   "lastname": "Duck",
-  "description": "Visits Duckburg",
   "email": "luie.duck@duckburg.com",
-  "friends": ["Donald"]
 }
 
 ###
@@ -78,9 +78,17 @@ Accept: application/json
 ###
 
 
-GET {{Host}}//v1/userinfo/list/bycommitedtosession/2
+GET {{Host}}//v1/userinfo/list/bycommitedtosession/12
 Accept: application/json
 
+###
+
+GET {{Host}}//v1/sessions/list/byusercommited/e15e3af0-9374-4748-95a4-cc36b94626d6
+Accept: application/json
+###
+
+GET {{Host}}//v1/sessions/list/byid/14
+Accept: application/json
 ###
 
 DELETE {{Host}}//v1/session/delete/9
@@ -88,6 +96,11 @@ DELETE {{Host}}//v1/session/delete/9
 ###
 
 DELETE {{Host}}//v1/userinfo/delete/gfg43af0-9374-4748-95a4-cc325349465446
+
+###
+
+
+DELETE {{Host}}/v1/commitments/delete/19
 
 ###
 
@@ -131,7 +144,7 @@ Accept: application/json
 
 ###
 
-GET {{Host}}/v1/sessions/byusercommited/gfg43af0-9374-4748-95a4-cc32349465446
+GET {{Host}}/v1/sessions/byusercommited/
 Accept: application/json
 
 ###
@@ -142,7 +155,7 @@ Accept: application/json
 
 ###
 
-GET {{Host}}/v1/commitments/list/byuid/101
+GET {{Host}}/v1/commitments/list/byuid/e15e3af0-9374-4748-95a4-cc36b94626d6
 Accept: application/json
 
 ###

@@ -16,7 +16,6 @@
             <th>Id</th>
             <th>Firstname</th>
             <th>LastName</th>
-            <th>Description</th>
             <th>E-mail</th>
         </tr>
         
@@ -26,8 +25,7 @@
                 <td>@userInfo.Id</td>
                 <td>@userInfo.FirstName</td>
                 <td>@userInfo.LastName</td>
-                <td>@userInfo.Description</td>
-                <td>@userInfo.Email</td>
+
                 
                 
                 <td><a asp-action="DeleteUserInfo" asp-route-id="@userInfo.Id">Delete</a></td>
