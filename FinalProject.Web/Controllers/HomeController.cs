@@ -27,18 +27,19 @@ public class HomeController : Controller
         var organizers = await _api.GetSessionsAsync();
         return View(organizers);
     }
+    [Authorize(Roles = "Admin, Manager, User")]
     public async Task<IActionResult> MySessions(string id)
     {
         var sessions = await _api.GetSessionsByUserCommited(id);
         return View(sessions);
     }
-    
+    [Authorize(Roles = "Admin, Manager, User")]
     public async Task<IActionResult> JoinSession(long id)
     {
         var session = await _api.GetSessionAsync(id);
         return View();
     }
-    
+    [Authorize(Roles = "Admin, Manager, User")]
     [HttpPost, ActionName("JoinSession")]
     public async Task<IActionResult> JoinSessionConfirmed(long id)
     {
@@ -47,13 +48,13 @@ public class HomeController : Controller
         var result = await _api.AddCommitmentAsync(commitment);
         return Redirect($"/Home/MySessions/{User.FindFirstValue(ClaimTypes.NameIdentifier)}");
     }
-    
+    [Authorize(Roles = "Admin, Manager, User")]
     public async Task<IActionResult> WithdrawFromSession(long id)
     {
         var session = await _api.GetSessionAsync(id);
         return View();
     }
-    
+    [Authorize(Roles = "Admin, Manager, User")]
     [HttpPost, ActionName("WithdrawFromSession")]
     public async Task<IActionResult> WithdrawFromSessionConfirmed(long id)
     {
@@ -63,7 +64,7 @@ public class HomeController : Controller
         //return RedirectToAction("MySessions" + User.FindFirstValue(ClaimTypes.NameIdentifier));
         ;
     }
-    
+    [Authorize(Roles = "Admin, Manager, User")]
     public async Task<IActionResult> ViewSession(long id)
     {   
         Session? session = await _api.GetSessionAsync(id);
