@@ -21,6 +21,7 @@
         <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
         <PackageReference Include="Npgsql" Version="11.0.0" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+        <PackageReference Include="Radzen.Blazor" Version="13.8.0" />
         <PackageReference Include="System.Net.Http" Version="4.3.4" />
     </ItemGroup>
 

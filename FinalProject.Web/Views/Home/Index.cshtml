@@ -1,10 +1,12 @@
-﻿@using FinalProject.Web.Views.Shared
+﻿@using FinalProject.Lib
+@using FinalProject.Web.Views.Shared
 @using Microsoft.AspNetCore.Identity;
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
+@model FinalProject.Web.ViewModels.IndexModel
 
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Welcome";
 }
 <!-- Page Container -->
 <div class="w3-container w3-content" style="max-width:1400px;margin-top:80px">
@@ -13,31 +15,65 @@
 
         <!-- Left Column -->
         <aside>
+            @*<component type="typeof(SessionBox)" render-mode="ServerPrerendered"/>*@
+@*            @(await Html.RenderComponentAsync<SessionBox>(RenderMode.ServerPrerendered,  *@
+@*                new {})) *@
+            @{
+                var index = Model;
+                ApiFront api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
+            }
+            <div class="w3-card w3-round w3-white">
+                <div class="w3-container">
+                    <table class="w3-table w3-bordered w3-small">
+                        <tr class="w3-theme">
+                            <th>Organizer</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Starts</th>
+                            <th>Slots</th>
+                        </tr>
+                        @if (index.Sessions != null)
+                        {
+                            @foreach (var session in index.Sessions)
+                            {
+
+                                @if (session != null)
+                                {
+                                    <tr>
+                                        <td>@await api.OrganizerIdToName(session.Organizer)</td>
+                                        <td>@session.Type</td>
+                                        <td>@session.SessionDate</td>
+                                        <td>@session.Starts</td>
+                                        <td>@session.Slots</td>
+                                        @*@if (session.Slots > 0)
+                                        {
+                                            <td><a asp-action="JoinSession" asp-route-id="@session.Id">Join</a></td>
+                                        }
+                                        else
+                                        {
+                                            <td>Session full</td>
+                                        }*@
+                                        <td><a asp-action="ViewSession" asp-route-id="@session.Id">View</a></td>
+                                    </tr>
+                                }
+
+                            }
+                        }
+
+                    </table>
+
+                    
+
+                    <hr>
+                    
+                    
+                </div>
+            </div>
         </aside>
 
         <!-- Middle Column -->
         <main>
-            <div class="">
-                <h3>Welcome</h3>
-                <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-
-
-                @*    @(await Html.RenderComponentAsync<FinalProject.Web.Components.LuckyNumberGenerator>(RenderMode.ServerPrerendered,  *@
-                @*      new {Title = "Lucky Number Generator"}))  *@
-
-                @*   @(await Html.RenderComponentAsync<NavMenu>(RenderMode.ServerPrerendered))  *@
-
-                @*    <component type="typeof(Technology)" *@
-                @*               render-mode="ServerPrerendered" /> *@
-
-                @if (User.IsInRole("User"))
-                {
-                    @*
-        <h2>User id: @UserManager.GetUserId(User)</h2>
-    *@
-                }
-                <component type="typeof(Counter)" render-mode="ServerPrerendered"/>
-            </div>
+            
             
         </main>
 

@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FinalProject.Web.Data;
+using Radzen;
+using Radzen.Blazor;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -55,6 +57,7 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddServerSideBlazor();
+builder.Services.AddRadzenComponents();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -83,6 +86,7 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.MapBlazorHub();
+
 
 app.MapRazorPages()
     .WithStaticAssets();

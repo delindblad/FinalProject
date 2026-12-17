@@ -12,9 +12,11 @@ namespace FinalProject.Web.Controllers;
 public class HomeController : Controller
 {
     readonly ApiFront _api = new ApiFront(System.Environment.GetEnvironmentVariable("API_URI")!);
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
-        return View();
+        IEnumerable<Session>? sessions = await _api.GetSessionsAsync();
+        var index = new IndexModel(sessions);
+        return View(index);
     }
     
     public IActionResult Test()
@@ -24,8 +26,8 @@ public class HomeController : Controller
     
     public async Task<IActionResult> Sessions()
     {
-        var organizers = await _api.GetSessionsAsync();
-        return View(organizers);
+        var sessions = await _api.GetSessionsAsync();
+        return View(sessions);
     }
     [Authorize(Roles = "Admin, Manager, User")]
     public async Task<IActionResult> MySessions(string id)

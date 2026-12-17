@@ -13,9 +13,10 @@
         </form>*@
         <a class="w3-bar-item w3-button w3-theme-d4" asp-area="" asp-action="Sessions" title="Sessions"><i class="fa fa-gamepad"></i></a>
         <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"><i class="fa fa-sign-in"></i></a>
-        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="" asp-action="Index" title="Messages"><i class="fa fa-envelope"></i></a>
+        <a class="w3-bar-item w3-button w3-theme-d4 w3-right" onclick="darkMode()" title="Dark mode"><i class="fa fa-moon-o"></i></a>
         //<a class="w3-bar-item w3-button w3-theme-d4 w3-right" asp-area="" asp-action="MySessions" sp-route-id="@User.FindFirstValue(ClaimTypes.NameIdentifier)" title="My Sessions"><i class="fa fa-group"></i></a>
         <a class="w3-bar-item w3-button w3-theme-d4 w3-right" href="Home/MySessions/@uid" title="My Sessions"><i class="fa fa-group"></i></a>
+        
         
         
         @if (User.IsInRole("Admin"))

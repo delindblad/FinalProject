@@ -20,13 +20,14 @@
 html,body,h1,h2,h3,h4,h5 {font-family:"Open Sans",sans-serif}
 </style>
 
-<body class="w3-theme-l5 ">
+<body class="w3-theme-l5 w3-dark-mode">
 
 <!-- Navbar -->
 <div class="w3-top">
   <nav class="w3-nav w3-theme-d4 w3-large">
     
     <a class="w3-bar-item w3-button w3-green w3-theme-d4" asp-area="" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i></a>
+
 
 
     @*<a class="w3-button w3-padding-large w3-theme-d4" asp-area="" asp-controller="Home" asp-action="Index">
@@ -103,5 +104,13 @@ html,body,h1,h2,h3,h4,h5 {font-family:"Open Sans",sans-serif}
 <script src="_framework/blazor.server.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
 @await RenderSectionAsync("Scripts", required: false)
+
+
+<script>
+function darkMode() {
+  document.body.classList.toggle("w3-dark-mode");
+}
+</script>
+
 </body>
 </html>

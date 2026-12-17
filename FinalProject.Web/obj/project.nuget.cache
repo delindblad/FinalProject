@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "iErtB/qw+2I=",
+  "dgSpecHash": "6eDeY0PHsok=",
   "success": true,
   "projectFilePath": "/Users/dlindblad/devel/UTV-26/FinalProject/FinalProject.Web/FinalProject.Web.csproj",
   "expectedPackageFiles": [
@@ -94,6 +94,8 @@
     "/Users/dlindblad/.nuget/packages/microsoft.entityframeworkcore.sqlite/10.0.15/microsoft.entityframeworkcore.sqlite.10.0.15.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/microsoft.entityframeworkcore.sqlite.core/10.0.15/microsoft.entityframeworkcore.sqlite.core.10.0.15.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/microsoft.entityframeworkcore.tools/10.0.14/microsoft.entityframeworkcore.tools.10.0.14.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/microsoft.extensions.ai/10.11.1/microsoft.extensions.ai.10.11.1.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/microsoft.extensions.ai.abstractions/10.11.1/microsoft.extensions.ai.abstractions.10.11.1.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/11.0.0/microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/microsoft.extensions.dependencymodel/10.0.15/microsoft.extensions.dependencymodel.10.0.15.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/microsoft.extensions.fileproviders.embedded/10.0.16/microsoft.extensions.fileproviders.embedded.10.0.16.nupkg.sha512",
@@ -128,6 +130,7 @@
     "/Users/dlindblad/.nuget/packages/nuget.projectmodel/6.12.1/nuget.projectmodel.6.12.1.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/nuget.protocol/6.12.1/nuget.protocol.6.12.1.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/nuget.versioning/6.12.1/nuget.versioning.6.12.1.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/radzen.blazor/13.8.0/radzen.blazor.13.8.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/runtime.native.system/4.3.0/runtime.native.system.4.3.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/runtime.native.system.net.http/4.3.0/runtime.native.system.net.http.4.3.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/runtime.native.system.security.cryptography.openssl/4.3.2/runtime.native.system.security.cryptography.openssl.4.3.2.nupkg.sha512",
@@ -147,6 +150,7 @@
     "/Users/dlindblad/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0/system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/system.identitymodel.tokens.jwt/6.35.0/system.identitymodel.tokens.jwt.6.35.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/system.net.http/4.3.4/system.net.http.4.3.4.nupkg.sha512",
+    "/Users/dlindblad/.nuget/packages/system.numerics.tensors/10.0.13/system.numerics.tensors.10.0.13.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/system.reflection.metadataloadcontext/8.0.0/system.reflection.metadataloadcontext.8.0.0.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/system.security.cryptography.pkcs/6.0.4/system.security.cryptography.pkcs.6.0.4.nupkg.sha512",
     "/Users/dlindblad/.nuget/packages/system.security.cryptography.protecteddata/9.0.6/system.security.cryptography.protecteddata.9.0.6.nupkg.sha512"

@@ -17,7 +17,8 @@
           "Microsoft.EntityFrameworkCore.Sqlite": "10.0.15",
           "Microsoft.VisualStudio.Web.CodeGeneration.Design": "10.0.3",
           "Npgsql": "11.0.0",
-          "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4"
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4",
+          "Radzen.Blazor": "13.8.0"
         },
         "runtime": {
           "FinalProject.Web.dll": {}
@@ -1325,6 +1326,26 @@
           }
         }
       },
+      "Microsoft.Extensions.AI/10.11.1": {
+        "dependencies": {
+          "Microsoft.Extensions.AI.Abstractions": "10.11.1",
+          "System.Numerics.Tensors": "10.0.13"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.AI.dll": {
+            "assemblyVersion": "10.11.0.0",
+            "fileVersion": "10.1100.126.56902"
+          }
+        }
+      },
+      "Microsoft.Extensions.AI.Abstractions/10.11.1": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.AI.Abstractions.dll": {
+            "assemblyVersion": "10.11.0.0",
+            "fileVersion": "10.1100.126.56902"
+          }
+        }
+      },
       "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0": {
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
@@ -1787,6 +1808,37 @@
           }
         }
       },
+      "Radzen.Blazor/13.8.0": {
+        "dependencies": {
+          "Microsoft.Extensions.AI": "10.11.1"
+        },
+        "runtime": {
+          "lib/net10.0/Radzen.Blazor.dll": {
+            "assemblyVersion": "13.8.0.0",
+            "fileVersion": "13.8.0.0"
+          }
+        },
+        "resources": {
+          "lib/net10.0/de/Radzen.Blazor.resources.dll": {
+            "locale": "de"
+          },
+          "lib/net10.0/es/Radzen.Blazor.resources.dll": {
+            "locale": "es"
+          },
+          "lib/net10.0/fr/Radzen.Blazor.resources.dll": {
+            "locale": "fr"
+          },
+          "lib/net10.0/it/Radzen.Blazor.resources.dll": {
+            "locale": "it"
+          },
+          "lib/net10.0/ja/Radzen.Blazor.resources.dll": {
+            "locale": "ja"
+          },
+          "lib/net10.0/pt/Radzen.Blazor.resources.dll": {
+            "locale": "pt"
+          }
+        }
+      },
       "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
         "dependencies": {
           "SQLitePCLRaw.lib.e_sqlite3": "2.1.13",
@@ -2028,6 +2080,14 @@
           "lib/net6.0/System.IdentityModel.Tokens.Jwt.dll": {
             "assemblyVersion": "6.35.0.0",
             "fileVersion": "6.35.0.41201"
+          }
+        }
+      },
+      "System.Numerics.Tensors/10.0.13": {
+        "runtime": {
+          "lib/net10.0/System.Numerics.Tensors.dll": {
+            "assemblyVersion": "10.0.0.13",
+            "fileVersion": "10.0.1326.50504"
           }
         }
       },
@@ -2658,6 +2718,20 @@
       "path": "microsoft.entityframeworkcore.sqlite.core/10.0.15",
       "hashPath": "microsoft.entityframeworkcore.sqlite.core.10.0.15.nupkg.sha512"
     },
+    "Microsoft.Extensions.AI/10.11.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-VaQmPXuKSnHcv1tVDAWUx/MDahzTK43ozkurbhGcKMR4BnEA41ktF+fSO+aZNQGcgQg2KYI7D5ca3dTzlrO9/A==",
+      "path": "microsoft.extensions.ai/10.11.1",
+      "hashPath": "microsoft.extensions.ai.10.11.1.nupkg.sha512"
+    },
+    "Microsoft.Extensions.AI.Abstractions/10.11.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LcfA+SF7/GYZcI/XIC6WW17g7xytFvMQOzlBvbK5rvcltQKYXqnX47WaE/tvFqNm2GQtqhWnG/EkJC+T5PBKMw==",
+      "path": "microsoft.extensions.ai.abstractions/10.11.1",
+      "hashPath": "microsoft.extensions.ai.abstractions.10.11.1.nupkg.sha512"
+    },
     "Microsoft.Extensions.DependencyInjection.Abstractions/11.0.0": {
       "type": "package",
       "serviceable": true,
@@ -2882,6 +2956,13 @@
       "path": "nuget.versioning/6.12.1",
       "hashPath": "nuget.versioning.6.12.1.nupkg.sha512"
     },
+    "Radzen.Blazor/13.8.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-epYIXRPS9xclH19qMtXGzvAgJoQkFlCVMhOjmBAG3LJ/RJ2gZ2TLlgJ5MP4+Sl8y7ugwG082piku0ApOVrXjAA==",
+      "path": "radzen.blazor/13.8.0",
+      "hashPath": "radzen.blazor.13.8.0.nupkg.sha512"
+    },
     "SQLitePCLRaw.bundle_e_sqlite3/2.1.13": {
       "type": "package",
       "serviceable": true,
@@ -2979,6 +3060,13 @@
       "sha512": "sha512-yxGIQd3BFK7F6S62/7RdZk3C/mfwyVxvh6ngd1VYMBmbJ1YZZA9+Ku6suylVtso0FjI0wbElpJ0d27CdsyLpBQ==",
       "path": "system.identitymodel.tokens.jwt/6.35.0",
       "hashPath": "system.identitymodel.tokens.jwt.6.35.0.nupkg.sha512"
+    },
+    "System.Numerics.Tensors/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-E4JC7KcY4j1yx9uy8tVsHlGThnwLdUWtUz6aLHCqbN/jbtwbwbZgnVEF9atUr/7ynFCbo8Rbij056Y9bWM9ALg==",
+      "path": "system.numerics.tensors/10.0.13",
+      "hashPath": "system.numerics.tensors.10.0.13.nupkg.sha512"
     },
     "System.Reflection.MetadataLoadContext/8.0.0": {
       "type": "package",
